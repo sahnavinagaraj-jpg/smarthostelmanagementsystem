@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Hostel Assistant</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #4f46e5;
+  text-align: center;
+  color: white;
+}
+
+.container {
+  background: white;
+  color: black;
+  width: 300px;
+  margin: 50px auto;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+input, select {
+  width: 90%;
+  padding: 8px;
+  margin: 8px;
+}
+
+button {
+  width: 95%;
+  padding: 10px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="container" id="loginPage">
+  <h2>Smart Hostel Assistant</h2>
+  <input id="username" placeholder="Username"><br>
+  <input id="password" type="password" placeholder="Password"><br>
+  <button onclick="login()">Login</button>
+  <p>📞 1800-123-456</p>
+</div>
+
+<!-- COMPLAINT -->
+<div class="container hidden" id="complaintPage">
+  <h2>Raise Complaint</h2>
+  <select id="issue">
+    <option>Cleaning</option>
+    <option>Water</option>
+    <option>Smell</option>
+  </select>
+  <button onclick="submitComplaint()">Submit</button>
+</div>
+
+<!-- STATUS -->
+<div class="container hidden" id="statusPage">
+  <h2>Complaint Status</h2>
+  <div id="list"></div>
+
+  <h3>Summary</h3>
+  <p id="clean"></p>
+  <p id="water"></p>
+  <p id="smell"></p>
+</div>
+
+<script>
+let complaints = [];
+
+function login() {
+  let u = document.getElementById("username").value.trim();
+  let p = document.getElementById("password").value.trim();
+
+  if(u === "admin" && p === "1234") {
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("complaintPage").classList.remove("hidden");
+  } else {
+    alert("Wrong username or password");
+  }
+}
+
+function submitComplaint() {
+  let issue = document.getElementById("issue").value;
+
+  // random status
+  let statusList = ["Pending ⏳", "Resolved ✅", "In Progress 🔄"];
+  let randomStatus = statusList[Math.floor(Math.random() * 3)];
+
+  complaints.push({
+    issue: issue,
+    status: randomStatus
+  });
+
+  document.getElementById("complaintPage").classList.add("hidden");
+  document.getElementById("statusPage").classList.remove("hidden");
+
+  showStatus();
+}
+
+function showStatus() {
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  let c = 0, w = 0, s = 0;
+
+  for(let i = 0; i < complaints.length; i++) {
+    let item = complaints[i];
+
+    list.innerHTML += "<p>" + item.issue + " - " + item.status + "</p>";
+
+    if(item.issue === "Cleaning") c++;
+    if(item.issue === "Water") w++;
+    if(item.issue === "Smell") s++;
+  }
+
+  document.getElementById("clean").innerText = "Cleaning: " + c;
+  document.getElementById("water").innerText = "Water: " + w;
+  document.getElementById("smell").innerText = "Smell: " + s;
+}
+</script>
+
+</body>
+</html>
